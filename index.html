@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumiplume · The future has wings.</title>
+<meta name="description" content="Lumiplume: wings to fly, to wear, to warn when the air turns. Wings for everyone.">
+<meta name="theme-color" content="#F6DBDE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Lumiplume, the world of wearable wings: light pink, blush, rose, raspberry and soft plum, with gold;
+   never dark (the world bible). The film's typeface, Cormorant Garamond, with Jost for small text. */
+:root {
+  --lichtroze: #F6DBDE; --blush: #E7B4BA; --roze: #D98E9D; --framboos: #C76A80; --zachtpaars: #955165;
+  --goud: #d9b25f; --cream: #fff7f7; --ink: #5a2c3c;
+  --serif: "Cormorant Garamond", Georgia, serif; --sans: "Jost", system-ui, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 300 17px/1.65 var(--sans); overflow-x: clip; }
+img, video { display: block; max-width: 100%; }
+.eyebrow { font: 400 0.78rem/1.4 var(--sans); letter-spacing: 0.42em; text-transform: uppercase; color: var(--zachtpaars); margin: 0 0 18px; }
+h2 { font: 500 clamp(2.4rem, 6vw, 4.4rem)/1.02 var(--serif); margin: 0; color: var(--zachtpaars); }
+h2 em, h1 em { font-style: italic; color: var(--framboos); }
+section { position: relative; padding: clamp(72px, 11vw, 150px) max(6vw, 18px); }
+.inner { max-width: 1200px; margin: 0 auto; position: relative; }
+
+/* a gold four-pointed star, the same as round the ship Marilume */
+.star { position: absolute; width: var(--s, 14px); aspect-ratio: 1; background: var(--c, #fff);
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  filter: drop-shadow(0 0 6px rgba(255, 230, 190, 0.9)); animation: twinkle var(--d, 3.6s) ease-in-out infinite var(--w, 0s); pointer-events: none; }
+@keyframes twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.6) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(20deg); } }
+.feather { position: absolute; top: -60px; width: 26px; height: 64px; pointer-events: none; opacity: 0.75;
+  background: radial-gradient(ellipse at 50% 40%, #fff 0 18%, var(--blush) 45%, rgba(231, 180, 186, 0) 70%);
+  border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%; animation: drift var(--d, 16s) linear infinite var(--w, 0s); }
+@keyframes drift { 0% { transform: translate(0, 0) rotate(-20deg); opacity: 0; } 10% { opacity: 0.75; }
+  50% { transform: translate(60px, 50vh) rotate(25deg); } 90% { opacity: 0.6; } 100% { transform: translate(-30px, 105vh) rotate(-15deg); opacity: 0; } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 34px; border: 0; border-radius: 999px;
+  background: linear-gradient(135deg, var(--framboos), var(--zachtpaars)); color: #fff; font: 400 0.95rem/1 var(--sans); letter-spacing: 0.16em;
+  text-transform: uppercase; cursor: pointer; box-shadow: 0 16px 34px -14px rgba(149, 81, 101, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.2s, box-shadow 0.2s; }
+.btn::after { content: ""; width: 10px; height: 10px; background: var(--goud); clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 22px 40px -14px rgba(149, 81, 101, 0.95); }
+.btn:focus-visible { outline: 3px solid var(--goud); outline-offset: 4px; }
+.btn.ghost { background: transparent; color: var(--zachtpaars); border: 1.5px solid var(--roze); box-shadow: none; }
+.btn.ghost::after { display: none; }
+
+/* things float in as they come into view */
+.rise { opacity: 0; transform: translateY(34px); transition: opacity 1s ease, transform 1s ease; }
+.rise.in { opacity: 1; transform: none; }
+
+/* 1 · the opening */
+.hero { min-height: 100svh; display: grid; place-items: center; text-align: center; overflow: hidden; padding: 90px max(6vw, 18px) 70px;
+  background: radial-gradient(ellipse at 50% 38%, #fff 0%, var(--lichtroze) 38%, var(--blush) 78%, var(--roze) 120%); }
+.hero .halo { position: absolute; left: 50%; top: 46%; width: min(120vw, 1100px); aspect-ratio: 1; transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(255, 240, 235, 0.35) 30%, rgba(255, 255, 255, 0) 62%); pointer-events: none; }
+.hero-wings { position: absolute; left: 50%; top: 50%; width: min(96vw, 92svh, 860px); margin: 0; translate: -50% -52%; opacity: 0.95; filter: drop-shadow(0 30px 40px rgba(149, 81, 101, 0.35)); animation: hover 6s ease-in-out infinite; }
+.hero-wings img { width: 100%; }
+@keyframes hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+.hero-eyebrow { position: relative; margin: 30svh 0 10px; text-shadow: 0 0 14px #fff; }
+h1 { position: relative; font: 500 clamp(3.6rem, 12vw, 9rem)/0.9 var(--serif); letter-spacing: 0.06em; margin: 0; color: var(--zachtpaars);
+  text-shadow: 0 2px 30px rgba(255, 255, 255, 0.9); }
+.slogan { position: relative; font: italic 400 clamp(1.6rem, 4vw, 2.8rem)/1.2 var(--serif); color: var(--framboos); margin: 14px 0 34px; }
+.scroll-hint { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); font: 400 0.7rem/1 var(--sans); letter-spacing: 0.4em;
+  text-transform: uppercase; color: var(--zachtpaars); opacity: 0.7; }
+
+/* 2 · fly, wear, warn */
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 30px); margin-top: 48px; }
+.panel { position: relative; margin: 0; border-radius: 200px 200px 22px 22px; overflow: hidden; aspect-ratio: 3 / 4.6;
+  box-shadow: 0 30px 60px -36px rgba(149, 81, 101, 0.8); }
+.panel img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
+.panel:hover img { transform: scale(1.05); }
+.panel figcaption { position: absolute; inset: auto 0 0; padding: 70px 20px 24px; text-align: center; color: #fff;
+  font: italic 500 clamp(1.6rem, 3vw, 2.4rem)/1 var(--serif); background: linear-gradient(transparent, rgba(149, 81, 101, 0.85)); }
+.trio .panel:nth-child(2) { transform: translateY(40px); }
+.trio .panel:nth-child(2).rise:not(.in) { transform: translateY(74px); }
+
+/* 3 · the Blush Plume in the spotlight */
+.spot { background: linear-gradient(180deg, var(--cream) 0%, var(--lichtroze) 100%); }
+.spot .inner { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
+.spot figure { margin: 0; position: relative; }
+.spot figure img { width: 100%; border-radius: 30px; box-shadow: 0 40px 80px -40px rgba(149, 81, 101, 0.75); }
+.spot figure::before { content: ""; position: absolute; inset: -18px; border: 1px solid var(--goud); border-radius: 40px; opacity: 0.6; }
+.facts { list-style: none; padding: 0; margin: 30px 0 36px; display: grid; gap: 14px; }
+.facts li { display: flex; gap: 14px; align-items: baseline; font-size: 1.05rem; }
+.facts li::before { content: ""; flex: none; width: 12px; height: 12px; background: var(--goud); transform: translateY(1px);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+.lead { font: italic 400 clamp(1.25rem, 2.4vw, 1.6rem)/1.4 var(--serif); color: var(--framboos); margin: 14px 0 0; }
+
+/* 4 · the film */
+.film { background: linear-gradient(180deg, var(--lichtroze), var(--blush)); overflow: hidden; }
+.film .inner { display: grid; grid-template-columns: 1fr minmax(0, 380px); gap: clamp(30px, 6vw, 90px); align-items: center; }
+.frame { position: relative; padding: 12px; border-radius: 40px; background: linear-gradient(145deg, #fff, var(--lichtroze));
+  box-shadow: 0 0 0 1px rgba(217, 178, 95, 0.6), 0 40px 90px -30px rgba(149, 81, 101, 0.8), 0 0 120px rgba(255, 255, 255, 0.7); }
+.frame video { width: 100%; aspect-ratio: 9 / 16; border-radius: 30px; background: var(--blush); }
+
+/* 5 · the collection */
+.collection { overflow: hidden; }
+.rail { display: flex; gap: clamp(14px, 2vw, 26px); overflow-x: auto; scroll-snap-type: x mandatory; padding: 40px max(6vw, 18px) 30px;
+  margin: 0 calc(-1 * max(6vw, 18px)); scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+.card { flex: 0 0 clamp(230px, 28vw, 330px); scroll-snap-align: center; margin: 0; background: #fff; border-radius: 26px; overflow: hidden;
+  box-shadow: 0 24px 50px -32px rgba(149, 81, 101, 0.8); transition: transform 0.4s ease; }
+.card:hover { transform: translateY(-8px) rotate(-0.6deg); }
+.card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.card figcaption { padding: 16px 22px 22px; font: 500 1.6rem/1.1 var(--serif); color: var(--zachtpaars); display: flex; justify-content: space-between; align-items: center; }
+.card figcaption span { font: 400 0.7rem/1 var(--sans); letter-spacing: 0.3em; text-transform: uppercase; color: var(--roze); }
+.rail-nav { display: flex; gap: 10px; justify-content: flex-end; }
+.round { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--roze); background: #fff; color: var(--zachtpaars); font-size: 1.2rem; cursor: pointer; }
+.round:focus-visible { outline: 3px solid var(--goud); outline-offset: 3px; }
+.head-row { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+
+/* 6 · the offer */
+.offer { text-align: center; overflow: hidden; background: radial-gradient(ellipse at 50% 100%, var(--roze) 0%, var(--blush) 35%, var(--lichtroze) 70%, var(--cream) 100%); }
+.offer h2 { font-size: clamp(3rem, 9vw, 6.4rem); }
+.offer .lead { margin-bottom: 36px; }
+.count { margin: 26px 0 0; font-size: 0.85rem; letter-spacing: 0.08em; color: var(--zachtpaars); }
+footer { padding: 28px max(6vw, 18px); text-align: center; font: 400 0.75rem/1.6 var(--sans); letter-spacing: 0.3em; text-transform: uppercase;
+  color: #fff; background: var(--zachtpaars); }
+
+/* the order card */
+dialog { width: min(94vw, 620px); max-height: 92svh; border: 0; border-radius: 30px; padding: clamp(22px, 4vw, 36px); background: var(--cream); color: var(--ink);
+  box-shadow: 0 40px 100px -30px rgba(90, 44, 60, 0.6); }
+dialog::backdrop { background: rgba(149, 81, 101, 0.4); backdrop-filter: blur(6px); }
+dialog h3 { font: 500 2.4rem/1 var(--serif); margin: 0 0 4px; color: var(--zachtpaars); }
+.choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 22px 0 26px; padding: 0; border: 0; }
+.choices legend { padding: 0; }
+.choices label { position: relative; cursor: pointer; border-radius: 18px; overflow: hidden; background: #fff; outline: 2px solid transparent; transition: outline-color 0.2s; }
+.choices label:has(input:checked) { outline-color: var(--framboos); }
+.choices input { position: absolute; opacity: 0; }
+.choices input:focus-visible + img { outline: 3px solid var(--goud); outline-offset: -3px; }
+.choices img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.choices span { display: block; padding: 8px 6px 10px; text-align: center; font: 500 1.05rem/1.1 var(--serif); color: var(--zachtpaars); }
+.row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.thanks { font: italic 400 1.6rem/1.35 var(--serif); color: var(--framboos); margin: 16px 0 26px; }
+#order-done { text-align: center; }
+
+@media (max-width: 820px) {
+  .spot .inner, .film .inner { grid-template-columns: 1fr; }
+  .film .frame { max-width: 360px; margin: 0 auto; }
+  .trio { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
+  .trio .panel:nth-child(2), .trio .panel:nth-child(2).rise:not(.in) { transform: none; }
+  .panel { aspect-ratio: 4 / 4.6; }
+  .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .star, .feather, .hero-wings { animation: none; }
+  .feather { display: none; }
+  .rise { opacity: 1; transform: none; transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="halo"></div>
+  <div id="sky" aria-hidden="true"></div>
+  <div>
+    <div class="hero-wings"><img src="img/blush-plume-wings.png" alt="The Blush Plume wings" width="900" height="900"></div>
+    <p class="eyebrow hero-eyebrow">A new product of the future</p>
+    <h1>Lumiplume</h1>
+    <p class="slogan">The future has wings.</p>
+    <button class="btn" type="button" data-order>Order your wings</button>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">Scroll</div>
+</header>
+
+<section>
+  <div class="inner">
+    <p class="eyebrow rise">Lumiplume</p>
+    <h2 class="rise">Wings to <em>fly,</em> to <em>wear,</em><br>to <em>warn</em> when the air turns.</h2>
+    <div class="trio">
+      <figure class="panel rise"><img src="img/fly.jpg" alt="A woman taking off into the evening sky with Blush Plume wings" loading="lazy"><figcaption>to fly,</figcaption></figure>
+      <figure class="panel rise"><img src="img/wear.jpg" alt="The Blush Plume wings turning in the light" loading="lazy"><figcaption>to wear,</figcaption></figure>
+      <figure class="panel rise"><img src="img/warn.jpg" alt="A woman with Blush Plume wings walking through grey smoke" loading="lazy"><figcaption>to warn.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="spot">
+  <div class="inner">
+    <figure class="rise"><img src="img/blush-plume.jpg" alt="The Blush Plume wings lit up in soft pink light" loading="lazy"></figure>
+    <div class="rise">
+      <p class="eyebrow">The first of the collection</p>
+      <h2>Blush <em>Plume</em></h2>
+      <p class="lead">Feathers with glitter and crystals, in light pink, blush and raspberry.</p>
+      <ul class="facts">
+        <li>They open and close by themselves.</li>
+        <li>Small sensors and lights, hidden in the feathers.</li>
+        <li>Rechargeable, and checked regularly, like a car.</li>
+        <li>A way to travel, and a piece of fashion.</li>
+      </ul>
+      <button class="btn" type="button" data-order data-wing="Blush Plume">Order Blush Plume</button>
+    </div>
+  </div>
+</section>
+
+<section class="film">
+  <div class="inner">
+    <div class="rise">
+      <p class="eyebrow">The film</p>
+      <h2>A new product<br>of the <em>future.</em></h2>
+      <p class="lead">Wings to fly, to wear, to warn when the air turns. Wings for everyone.</p>
+    </div>
+    <div class="frame rise"><video src="lumiplume-film.mp4" poster="img/blush-plume.jpg" controls playsinline preload="none" aria-label="The Lumiplume film"></video></div>
+  </div>
+</section>
+
+<section class="collection">
+  <div class="inner">
+    <div class="head-row">
+      <div><p class="eyebrow rise">The collection</p><h2 class="rise">Wings for <em>everyone.</em></h2></div>
+      <div class="rail-nav"><button class="round" type="button" data-rail="-1" aria-label="Previous wings">&#8592;</button><button class="round" type="button" data-rail="1" aria-label="Next wings">&#8594;</button></div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="The Lumiplume collection">
+      <figure class="card"><img src="img/blush-plume-wings.png" alt="Blush Plume wings" loading="lazy" style="object-fit:contain;padding:18px;background:radial-gradient(circle,#fff,var(--lichtroze))"><figcaption>Blush Plume <span>01</span></figcaption></figure>
+      <figure class="card"><img src="img/crystal-glow.jpg" alt="Crystal Glow wings" loading="lazy"><figcaption>Crystal Glow <span>02</span></figcaption></figure>
+      <figure class="card"><img src="img/petal-bloom.jpg" alt="Petal Bloom wings" loading="lazy"><figcaption>Petal Bloom <span>03</span></figcaption></figure>
+      <figure class="card"><img src="img/sugar-swirl.jpg" alt="Sugar Swirl wings" loading="lazy"><figcaption>Sugar Swirl <span>04</span></figcaption></figure>
+      <figure class="card"><img src="img/pastel-pixie.jpg" alt="Pastel Pixie wings" loading="lazy"><figcaption>Pastel Pixie <span>05</span></figcaption></figure>
+      <figure class="card"><img src="img/little-love.jpg" alt="Little Love wings" loading="lazy"><figcaption>Little Love <span>06</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="offer">
+  <div id="sky2" aria-hidden="true"></div>
+  <div class="inner">
+    <p class="eyebrow rise">Lumiplume</p>
+    <h2 class="rise">The future<br>has <em>wings.</em></h2>
+    <p class="lead rise">Choose yours.</p>
+    <button class="btn rise" type="button" data-order>Order your wings</button>
+    <p class="count" id="count" hidden></p>
+  </div>
+</section>
+
+<footer>Lumiplume · The future has wings. · Expo of Tomorrow · Thomas More 2026</footer>
+
+<dialog id="order" aria-labelledby="order-title">
+  <form method="dialog" id="order-form">
+    <p class="eyebrow" style="margin-bottom:8px">Lumiplume</p>
+    <h3 id="order-title">Order your wings</h3>
+    <fieldset class="choices">
+      <legend class="eyebrow" style="margin:10px 0 12px">Choose your wings</legend>
+      <label><input type="radio" name="wing" value="Blush Plume" checked><img src="img/blush-plume-wings.png" alt="" style="object-fit:contain;background:var(--lichtroze)"><span>Blush Plume</span></label>
+      <label><input type="radio" name="wing" value="Crystal Glow"><img src="img/crystal-glow.jpg" alt=""><span>Crystal Glow</span></label>
+      <label><input type="radio" name="wing" value="Petal Bloom"><img src="img/petal-bloom.jpg" alt=""><span>Petal Bloom</span></label>
+      <label><input type="radio" name="wing" value="Sugar Swirl"><img src="img/sugar-swirl.jpg" alt=""><span>Sugar Swirl</span></label>
+      <label><input type="radio" name="wing" value="Pastel Pixie"><img src="img/pastel-pixie.jpg" alt=""><span>Pastel Pixie</span></label>
+      <label><input type="radio" name="wing" value="Little Love"><img src="img/little-love.jpg" alt=""><span>Little Love</span></label>
+    </fieldset>
+    <div class="row">
+      <button class="btn" type="submit" value="order">Order</button>
+      <button class="btn ghost" type="submit" value="cancel">Close</button>
+    </div>
+  </form>
+  <div id="order-done" hidden>
+    <h3>Thank you!</h3>
+    <p class="thanks" id="thanks-line"></p>
+    <button class="btn" type="button" id="done-close">Close</button>
+  </div>
+</dialog>
+
+<script>
+{
+  // stars twinkling and feathers drifting in the opening and the offer
+  const COLOURS = ["#ffffff", "#ffe6bd", "#f6c9dc", "#d9b25f"];
+  const fill = (host, stars, feathers) => {
+    if (!host) return;
+    const box = host.parentElement;
+    for (let i = 0; i < stars; i++) {
+      const s = document.createElement("span"); s.className = "star";
+      s.style.cssText = `left:${(i * 37.3) % 100}%;top:${(i * 53.7) % 92}%;--s:${8 + (i % 4) * 5}px;--c:${COLOURS[i % 4]};--d:${2.6 + (i % 5) * 0.7}s;--w:${(i % 7) * 0.45}s`;
+      box.appendChild(s);
+    }
+    for (let i = 0; i < feathers; i++) {
+      const f = document.createElement("span"); f.className = "feather";
+      f.style.cssText = `left:${8 + ((i * 29) % 84)}%;--d:${14 + (i % 4) * 4}s;--w:${i * -3.2}s`;
+      box.appendChild(f);
+    }
+  };
+  fill(document.getElementById("sky"), 26, 6);
+  fill(document.getElementById("sky2"), 18, 4);
+
+  // things float in as they come into view
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15 }) : null;
+  document.querySelectorAll(".rise").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
+
+  // the collection's arrows
+  const rail = document.getElementById("rail");
+  document.querySelectorAll("[data-rail]").forEach((b) => b.addEventListener("click", () => rail.scrollBy({ left: Number(b.dataset.rail) * rail.clientWidth * 0.8, behavior: "smooth" })));
+  rail.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); rail.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * 320, behavior: "smooth" }); } });
+
+  // The number this page counts at the Expo: how many times a visitor presses an order button,
+  // kept on the phone or laptop at the stand (in this browser only).
+  const KEY = "lumiplume-order-presses";
+  const read = () => { try { return Number(localStorage.getItem(KEY)) || 0; } catch { return 0; } };
+  const save = (n) => { try { localStorage.setItem(KEY, String(n)); } catch { /* the count simply isn't kept */ } };
+  const countEl = document.getElementById("count");
+  const show = () => { const n = read(); countEl.hidden = n === 0; countEl.textContent = `Order your wings pressed ${n} ${n === 1 ? "time" : "times"} on this device.`; };
+  show();
+
+  const dlg = document.getElementById("order"), form = document.getElementById("order-form"), done = document.getElementById("order-done");
+  document.querySelectorAll("[data-order]").forEach((b) => b.addEventListener("click", () => {
+    save(read() + 1); show();
+    form.hidden = false; done.hidden = true;
+    const pick = b.dataset.wing && form.querySelector(`input[value="${b.dataset.wing}"]`);
+    if (pick) pick.checked = true;
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+  }));
+  form.addEventListener("submit", (e) => {
+    if ((e.submitter ? e.submitter.value : "order") !== "order") return; // Close: the dialog closes by itself
+    e.preventDefault();
+    document.getElementById("thanks-line").textContent = `Your ${new FormData(form).get("wing")} wings are ordered. The future has wings.`;
+    form.hidden = true; done.hidden = false;
+  });
+  document.getElementById("done-close").addEventListener("click", () => dlg.close());
+}
+</script>
+</body>
+</html>
